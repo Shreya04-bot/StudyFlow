@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void text-mist font-body;
+    background: radial-gradient(ellipse at 15% 40%, #1a0a35 0%, #05030f 55%),
+                radial-gradient(ellipse at 85% 70%, #120826 0%, #05030f 60%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #05030f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3b1f6e;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8B5CF6;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(22, 13, 46, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+  }
+
+  .glass-bright {
+    background: rgba(30, 16, 64, 0.75);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+  }
+
+  .glow-border {
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15), inset 0 0 20px rgba(139, 92, 246, 0.05);
+  }
+
+  .btn-primary {
+    @apply bg-pulse hover:bg-glow text-white font-display font-semibold px-6 py-3 rounded-xl transition-all duration-300;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.6), 0 4px 20px rgba(139, 92, 246, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    @apply text-shimmer hover:text-glow hover:bg-aurora px-4 py-2 rounded-lg transition-all duration-200 font-display;
+  }
+
+  .input-field {
+    @apply bg-cosmos border border-pulse/20 rounded-xl px-4 py-3 text-mist placeholder-shimmer/40 font-body w-full;
+    @apply focus:outline-none focus:border-pulse/60 focus:ring-2 focus:ring-pulse/20 transition-all duration-200;
+  }
+
+  .card {
+    @apply glass rounded-2xl p-6;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300 hover:border-pulse/30 cursor-pointer;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 8px 40px rgba(139, 92, 246, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .stat-badge {
+    @apply glass-bright rounded-xl px-4 py-3 text-center;
+  }
+
+  .progress-bar {
+    @apply h-2 rounded-full bg-cosmos overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700;
+    background: linear-gradient(90deg, #7C3AED, #8B5CF6, #A78BFA);
+  }
+
+  .tag {
+    @apply text-xs font-mono px-2 py-1 rounded-md bg-pulse/15 text-shimmer border border-pulse/20;
+  }
+
+  .section-title {
+    @apply font-display text-2xl font-bold text-frost;
+  }
+
+  .label {
+    @apply text-sm font-display text-shimmer/70 uppercase tracking-widest;
+  }
+
+  .orb {
+    @apply rounded-full absolute pointer-events-none;
+    filter: blur(80px);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #A78BFA, #E879F9, #22D3EE);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FBBF24, #F59E0B, #D97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(139,92,246,0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+/* Particle background stars */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--duration, 3s) ease-in-out infinite var(--delay, 0s);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.3); }
+}
+
+/* Timer ring animation */
+.timer-ring {
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.timer-ring-progress {
+  transition: stroke-dashoffset 1s linear;
+  stroke-linecap: round;
+}
+
+/* Notification bell shake */
+@keyframes bellShake {
+  0%, 100% { transform: rotate(0); }
+  10%, 30%, 50%, 70%, 90% { transform: rotate(10deg); }
+  20%, 40%, 60%, 80% { transform: rotate(-10deg); }
+}
+
+.bell-ring { animation: bellShake 0.8s ease; }
