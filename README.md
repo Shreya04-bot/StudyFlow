@@ -55,8 +55,8 @@ Make sure you have:
 
 ```bash
 # If using git
-git clone <your-repo-url>
-cd studyflow
+git clone https://github.com/Shreya04-bot/StudyFlow.git
+cd StudyFlow
 
 # Or just unzip the downloaded folder and cd into it
 cd studyflow
