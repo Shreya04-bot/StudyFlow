@@ -244,4 +244,4 @@ MIT — Free to use and modify.
 
 ---
 
-*Built with 💜 — StudyFlow | 2025*
+*Built with 💜 by Shreya Chauhan*
